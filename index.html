@@ -1,30 +1,687 @@
-<!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b16"><title>NEURA — Personal AI</title>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#212121">
+<title>NEURA AI</title>
+
 <style>
-:root{color-scheme:dark;--bg:#080b16;--panel:#111b31;--line:#34415f;--txt:#edf3ff;--muted:#91a0bd;--cyan:#5ee7f5;--violet:#9b8cff;--red:#ff8096}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17274a,transparent 40%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,sans-serif}button,textarea,input{font:inherit}[hidden]{display:none!important}
-.login{min-height:100vh;display:grid;place-items:center;padding:20px}.card{width:min(420px,100%);padding:28px;border:1px solid var(--line);border-radius:20px;background:#10182b}.card input{width:100%;padding:12px;margin:6px 0 12px;background:#080f1e;color:var(--txt);border:1px solid var(--line);border-radius:10px}.card button,.primary{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e;font-weight:800;cursor:pointer}.card button{width:100%}
-.shell{max-width:1100px;margin:auto;padding:18px;min-height:100vh}.main{min-height:calc(100vh - 36px);border:1px solid #27324c;border-radius:20px;background:#0c1425;display:flex;flex-direction:column;overflow:hidden}.top{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.top h1{margin:0;font-size:16px;letter-spacing:2px}.logout,.secondary{background:#17223b;color:var(--txt);border:1px solid #52617e;border-radius:10px;padding:9px 13px;cursor:pointer}.content{width:min(820px,100%);margin:auto;padding:20px;flex:1}.filebox{border:1px solid var(--line);background:#111b31;border-radius:15px;padding:15px;margin-bottom:20px}.filebox h3{margin:0 0 10px}.filebox input,.filebox textarea,.output{width:100%;background:#080f1e;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;margin:5px 0}.filebox textarea{min-height:65px;resize:vertical}.output{min-height:150px;font:12px/1.5 monospace;white-space:pre;overflow:auto}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0}.status{font-size:12px;color:var(--muted);min-height:20px}.error{color:var(--red)}.notice{font-size:11px;color:var(--muted)}.welcome{text-align:center;padding:30px 10px}.welcome h2{font-size:30px}.messages{display:grid;gap:12px}.msg{padding:12px 15px;border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.user{background:#1c2140}.composer{padding:14px 20px 20px;border-top:1px solid var(--line)}.composer form{display:flex;gap:8px;max-width:820px;margin:auto}.composer textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;background:#080f1e;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px}.composer button{border:0;border-radius:10px;padding:10px 17px;background:linear-gradient(110deg,var(--cyan),var(--violet));font-weight:800}
-@media(max-width:600px){.shell{padding:8px}.main{min-height:calc(100dvh - 16px)}.content{padding:12px}.top{padding:13px}.composer{padding:10px}.composer form{flex-direction:column}}
-</style></head><body>
-<div class="login" id="loginScreen"><form class="card" id="loginForm"><h1>NEURA</h1><p>Secure Personal AI Workspace</p><label>Username</label><input id="username" autocomplete="username" required maxlength="80"><label>Password</label><input id="password" type="password" autocomplete="current-password" required maxlength="200"><button id="loginButton">LOGIN ↗</button><p class="status error" id="loginError"></p></form></div>
-<div class="shell" id="appShell" hidden><main class="main"><header class="top"><div><h1>NEURA / PERSONAL AI</h1><small>Private AI workspace</small></div><button class="logout" id="logout">Logout</button></header>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#212121;color:#f5f5f5;
+ font-family:Arial,sans-serif;
+}
+[hidden]{display:none!important}
+button,textarea,input,select{font:inherit}
+button{cursor:pointer}
+
+.login{
+ min-height:100vh;display:grid;place-items:center;
+ padding:20px
+}
+.login-card{
+ width:min(400px,100%);padding:25px;
+ background:#171717;border:1px solid #383838;
+ border-radius:18px
+}
+.login-card input{
+ width:100%;padding:12px;margin:8px 0 15px;
+ background:#252525;color:white;
+ border:1px solid #444;border-radius:9px
+}
+.login-card button{
+ width:100%;padding:12px;border:0;
+ border-radius:9px;background:#10a37f;
+ color:white;font-weight:bold
+}
+
+.layout{display:flex;min-height:100dvh}
+.sidebar{
+ width:250px;background:#171717;padding:15px;
+ display:flex;flex-direction:column;gap:12px
+}
+.brand{font-size:22px;font-weight:bold;padding:10px}
+.sidebtn,.logout{
+ padding:11px;background:#252525;color:white;
+ border:1px solid #444;border-radius:10px
+}
+.logout{margin-top:auto}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{
+ height:60px;padding:15px 22px;
+ border-bottom:1px solid #383838;
+ display:flex;justify-content:space-between;
+ align-items:center
+}
+.content{
+ width:min(850px,100%);margin:auto;
+ padding:25px 20px 160px;flex:1
+}
+.welcome{text-align:center;margin:15vh auto 35px}
+.welcome h1{font-size:30px}
+.welcome p{color:#aaa}
+
+.messages{display:flex;flex-direction:column;gap:22px}
+.msg{display:flex;gap:12px;align-items:flex-start}
+.avatar{
+ width:32px;height:32px;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:50%;background:#333
+}
+.msg.assistant .avatar{background:#08785b}
+.bubble{
+ flex:1;white-space:pre-wrap;
+ overflow-wrap:anywhere;padding:5px 0
+}
+.msg.user .bubble{
+ background:#303030;border-radius:16px;
+ padding:12px;max-width:85%
+}
+.msg.user{justify-content:flex-end}
+.msg-actions{display:flex;gap:8px;margin-top:10px}
+.mini{
+ padding:6px 10px;background:#292929;
+ border:1px solid #444;color:#ddd;border-radius:8px
+}
+
+.composer-wrap{
+ position:fixed;bottom:0;left:250px;right:0;
+ padding:18px 20px 12px;
+ background:linear-gradient(transparent,#212121 20%)
+}
+.composer{
+ width:min(850px,100%);margin:auto;
+ background:#303030;border:1px solid #505050;
+ border-radius:22px;padding:10px
+}
+.composer textarea{
+ width:100%;min-height:48px;max-height:150px;
+ resize:vertical;background:transparent;
+ color:white;border:0;outline:0;padding:10px
+}
+.composer-row{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px
+}
+.controls{display:flex;align-items:center;gap:9px}
+.round{
+ width:40px;height:40px;border:0;
+ border-radius:50%;background:#444;
+ color:white;font-size:18px
+}
+.send{background:#10a37f}
+.mic.listening{background:#c62828}
+.language{
+ background:#292929;color:white;
+ border:1px solid #555;border-radius:8px;padding:7px
+}
+.status{font-size:12px;color:#aaa;min-height:18px}
+.error{color:#ff7777}
+.hint{text-align:center;color:#999;font-size:11px;margin-top:9px}
+
+.file-tools{
+ margin-top:25px;padding:12px;
+ background:#242424;border:1px solid #444;border-radius:12px
+}
+.file-tools input,.file-tools textarea,.output{
+ width:100%;margin:7px 0;padding:10px;
+ background:#171717;color:white;
+ border:1px solid #444;border-radius:8px
+}
+.file-tools textarea{min-height:65px}
+.output{min-height:120px;font-family:monospace}
+.primary{
+ background:#10a37f;color:white;
+ border:0;border-radius:8px;padding:10px
+}
+.secondary{
+ background:#333;color:white;
+ border:1px solid #555;border-radius:8px;padding:10px
+}
+
+@media(max-width:700px){
+ .sidebar{display:none}
+ .composer-wrap{left:0;padding:12px 10px}
+ .content{padding:15px 12px 150px}
+ .top{padding:12px}
+ .welcome h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="loginScreen">
+<form class="login-card" id="loginForm">
+<h1>✦ NEURA</h1>
+<p>Personal AI Workspace</p>
+
+<label>Username</label>
+<input id="username" required autocomplete="username">
+
+<label>Password</label>
+<input id="password" type="password"
+required autocomplete="current-password">
+
+<button id="loginButton">LOGIN</button>
+<p class="status error" id="loginError"></p>
+</form>
+</div>
+
+<!-- APPLICATION -->
+<div class="layout" id="appShell" hidden>
+
+<aside class="sidebar">
+<div class="brand">✦ NEURA</div>
+<button class="sidebtn" id="newChat">＋ New Chat</button>
+<button class="sidebtn" id="focusChat">✎ New Message</button>
+
+<details class="file-tools">
+<summary>📁 AI File Editor</summary>
+
+<input id="fileInput" type="file"
+accept=".py,.js,.ts,.html,.css,.json,.txt,.md,.csv,.xml,.sql">
+
+<textarea id="instruction"
+placeholder="File में क्या बदलाव करना है?"></textarea>
+
+<button class="primary" id="edit">AI से Edit करें</button>
+<button class="secondary" id="download" disabled>
+Download
+</button>
+
+<p class="status" id="fileStatus"></p>
+<textarea class="output" id="output"
+placeholder="Edited content"></textarea>
+</details>
+
+<button class="logout" id="logout">Logout</button>
+</aside>
+
+<main class="main">
+
+<header class="top">
+<strong>NEURA</strong>
+<span>Personal AI Assistant</span>
+</header>
+
 <section class="content">
-<section class="filebox"><h3>📁 AI FILE EDITOR</h3><input id="fileInput" type="file" accept=".py,.js,.mjs,.cjs,.ts,.jsx,.tsx,.html,.css,.json,.txt,.md,.csv,.xml,.yml,.yaml,.sql,.sh">
-<textarea id="instruction" maxlength="2000" placeholder="File में क्या बदलाव करना है?"></textarea><div class="actions"><button class="primary" id="edit">AI से Edit करें</button><button class="secondary" id="download" disabled>Edited File Download</button></div><div class="status" id="fileStatus">120 KB तक की text/code files समर्थित हैं।</div><textarea class="output" id="output" spellcheck="false" placeholder="Edited content यहाँ आएगा…"></textarea><p class="notice">PDF, DOCX, images और scanned files supported नहीं हैं। File content AI provider को भेजा जाता है। Password/API key वाली files upload न करें। Code execute नहीं होता; original file नहीं बदलती।</p></section>
-<div class="welcome" id="welcome"><h2>आज क्या जानना है?</h2><p>NEURA से अपना सवाल पूछें।</p></div><div class="messages" id="messages"></div>
-</section><footer class="composer"><form id="chatForm"><textarea id="prompt" maxlength="6000" placeholder="NEURA से कुछ भी पूछें…" required></textarea><button id="send">भेजें ↗</button></form></footer></main></div>
+
+<div class="welcome" id="welcome">
+<h1>आज मैं आपकी क्या मदद कर सकता हूँ?</h1>
+<p>बोलकर या लिखकर सवाल पूछें।</p>
+</div>
+
+<div class="messages" id="messages"></div>
+
+</section>
+</main>
+</div>
+
+<!-- CHAT COMPOSER -->
+<div class="composer-wrap" id="composerWrap" hidden>
+
+<div class="composer">
+<form id="chatForm">
+
+<textarea id="prompt" maxlength="6000"
+placeholder="NEURA से कुछ भी पूछें..."
+required></textarea>
+
+<div class="composer-row">
+
+<div class="controls">
+
+<select id="voiceLanguage" class="language">
+<option value="hi-IN">हिंदी</option>
+<option value="en-IN">English</option>
+</select>
+
+<span id="voiceStatus" class="status"></span>
+
+</div>
+
+<div class="controls">
+
+<button type="button" class="round mic"
+id="micButton" title="बोलकर सवाल पूछें">
+🎙
+</button>
+
+<button type="submit" class="round send"
+id="sendButton">↑</button>
+
+</div>
+</div>
+</form>
+</div>
+
+<div class="hint">
+Microphone permission आवश्यक है।
+</div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);let messages=[],editedName='';
-function showLogin(){$('appShell').hidden=true;$('loginScreen').hidden=false}
-async function openApp(){$('loginScreen').hidden=true;$('appShell').hidden=false;const r=await fetch('/api/health');if(r.status===401)showLogin()}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginButton').disabled=true;$('loginError').textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value,password:$('password').value})});const d=await r.json();if(!r.ok)throw Error(d.error);$('password').value='';await openApp()}catch(x){$('loginError').textContent=x.message}finally{$('loginButton').disabled=false}});
-$('logout').onclick=async()=>{await fetch('/api/logout',{method:'POST'});messages=[];$('messages').replaceChildren();showLogin()};
-fetch('/api/auth/status').then(r=>r.json()).then(s=>s.authenticated?openApp():showLogin()).catch(showLogin);
-function add(role,text){$('welcome').hidden=true;const d=document.createElement('div');d.className='msg '+role;d.textContent=text;$('messages').append(d);return d}
-$('chatForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('prompt').value.trim();if(!t)return;$('send').disabled=true;$('prompt').value='';messages.push({role:'user',content:t});add('user',t);const p=add('assistant','जवाब तैयार हो रहा है…');try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});const d=await r.json();if(!r.ok)throw Error(d.error);p.textContent=d.reply;messages.push({role:'assistant',content:d.reply})}catch(x){p.textContent='त्रुटि: '+x.message;p.classList.add('error');messages.pop()}finally{$('send').disabled=false}});
-function toBase64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
-$('fileInput').onchange=()=>{$('output').value='';$('download').disabled=true;editedName='';const f=$('fileInput').files[0];$('fileStatus').textContent=f?f.name+' चुनी गई ('+Math.ceil(f.size/1024)+' KB)':'कोई file नहीं चुनी गई'};
-$('edit').onclick=async()=>{const f=$('fileInput').files[0],instruction=$('instruction').value.trim();if(!f||!instruction){$('fileStatus').textContent='File चुनें और instruction लिखें।';$('fileStatus').classList.add('error');return}if(!f.size||f.size>120*1024){$('fileStatus').textContent='File 120 KB से छोटी होनी चाहिए।';return}$('edit').disabled=true;$('edit').textContent='AI काम कर रहा है…';$('fileStatus').classList.remove('error');$('fileStatus').textContent='AI से edit कराया जा रहा है…';try{const contentBase64=toBase64(new Uint8Array(await f.arrayBuffer()));const r=await fetch('/api/file-edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,contentBase64,instruction})});const d=await r.json();if(!r.ok)throw Error(d.error);$('output').value=d.editedContent;editedName=d.filename;$('download').disabled=false;$('fileStatus').textContent='Edited file तैयार है। Original file सुरक्षित है।'}catch(x){$('fileStatus').textContent='त्रुटि: '+x.message;$('fileStatus').classList.add('error')}finally{$('edit').disabled=false;$('edit').textContent='AI से Edit करें'}};
-$('download').onclick=()=>{if(!editedName)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([$('output').value],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=editedName.replace(/[^a-zA-Z0-9._-]/g,'_');a.click();URL.revokeObjectURL(u)};
-</script></body></html>
+const $=id=>document.getElementById(id);
+
+let messages=[];
+let recognition=null;
+let listening=false;
+
+const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+// LOGIN
+function showLogin(){
+ $('appShell').hidden=true;
+ $('composerWrap').hidden=true;
+ $('loginScreen').hidden=false;
+}
+
+async function openApp(){
+ const r=await fetch('/api/health');
+ if(r.status===401){showLogin();return}
+ $('loginScreen').hidden=true;
+ $('appShell').hidden=false;
+ $('composerWrap').hidden=false;
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ $('loginButton').disabled=true;
+ $('loginError').textContent='';
+
+ try{
+  const r=await fetch('/api/login',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    username:$('username').value,
+    password:$('password').value
+   })
+  });
+
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error);
+
+  $('password').value='';
+  await openApp();
+
+ }catch(e){
+  $('loginError').textContent=e.message;
+ }finally{
+  $('loginButton').disabled=false;
+ }
+});
+
+fetch('/api/auth/status')
+.then(r=>r.json())
+.then(s=>s.authenticated?openApp():showLogin())
+.catch(showLogin);
+
+$('logout').onclick=async()=>{
+ stopSpeaking();
+ if(recognition&&listening)recognition.stop();
+ await fetch('/api/logout',{method:'POST'});
+ messages=[];
+ $('messages').replaceChildren();
+ showLogin();
+};
+
+// NEW CHAT
+$('newChat').onclick=()=>{
+ messages=[];
+ $('messages').replaceChildren();
+ $('welcome').hidden=false;
+ stopSpeaking();
+ $('prompt').value='';
+ $('prompt').focus();
+};
+
+$('focusChat').onclick=()=>$('prompt').focus();
+
+// VOICE STATUS
+function voiceStatus(text,error=false){
+ $('voiceStatus').textContent=text;
+ $('voiceStatus').classList.toggle('error',error);
+}
+
+// TEXT TO SPEECH
+function stopSpeaking(){
+ if('speechSynthesis' in window){
+  window.speechSynthesis.cancel();
+ }
+}
+
+function speak(text){
+
+ if(!('speechSynthesis' in window)){
+  voiceStatus('Voice output supported नहीं है।',true);
+  return;
+ }
+
+ stopSpeaking();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ const lang=$('voiceLanguage').value;
+
+ utterance.lang=lang;
+ utterance.rate=1;
+ utterance.pitch=1;
+
+ const voices=window.speechSynthesis.getVoices();
+
+ const selected=
+ voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase()) ||
+ voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));
+
+ if(selected)utterance.voice=selected;
+
+ utterance.onstart=()=>voiceStatus('NEURA बोल रहा है...');
+ utterance.onend=()=>voiceStatus('');
+ utterance.onerror=()=>voiceStatus('आवाज़ नहीं चल पाई।',true);
+
+ window.speechSynthesis.speak(utterance);
+}
+
+// CHAT MESSAGE
+function addMessage(role,text){
+
+ $('welcome').hidden=true;
+
+ const wrap=document.createElement('div');
+ wrap.className='msg '+role;
+
+ const avatar=document.createElement('div');
+ avatar.className='avatar';
+ avatar.textContent=role==='user'?'आप':'N';
+
+ const body=document.createElement('div');
+ body.className='bubble';
+ body.textContent=text;
+
+ wrap.append(avatar,body);
+
+ if(role==='assistant'){
+  addVoiceButtons(body,text);
+ }
+
+ $('messages').append(wrap);
+
+ return body;
+}
+
+function addVoiceButtons(body,text){
+
+ const actions=document.createElement('div');
+ actions.className='msg-actions';
+
+ const play=document.createElement('button');
+ play.className='mini';
+ play.type='button';
+ play.textContent='🔊 सुनें';
+ play.onclick=()=>speak(text);
+
+ const stop=document.createElement('button');
+ stop.className='mini';
+ stop.type='button';
+ stop.textContent='■ रोकें';
+ stop.onclick=stopSpeaking;
+
+ actions.append(play,stop);
+ body.append(actions);
+}
+
+// CHAT API
+$('chatForm').addEventListener('submit',async e=>{
+
+ e.preventDefault();
+
+ const text=$('prompt').value.trim();
+ if(!text)return;
+
+ stopSpeaking();
+
+ $('sendButton').disabled=true;
+ $('micButton').disabled=true;
+ $('prompt').value='';
+
+ messages.push({
+  role:'user',
+  content:text
+ });
+
+ addMessage('user',text);
+
+ const responseBox=addMessage(
+  'assistant','जवाब तैयार हो रहा है...'
+ );
+
+ try{
+
+  const r=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({messages})
+  });
+
+  const d=await r.json();
+
+  if(!r.ok)throw Error(d.error);
+
+  responseBox.textContent=d.reply;
+
+  messages.push({
+   role:'assistant',
+   content:d.reply
+  });
+
+  addVoiceButtons(responseBox,d.reply);
+
+  // AUTOMATIC VOICE RESPONSE
+  speak(d.reply);
+
+ }catch(e){
+
+  responseBox.textContent='त्रुटि: '+e.message;
+  responseBox.classList.add('error');
+  messages.pop();
+
+ }finally{
+
+  $('sendButton').disabled=false;
+  $('micButton').disabled=false;
+ }
+});
+
+// SPEECH RECOGNITION
+function startListening(){
+
+ if(!SpeechRecognition){
+  voiceStatus(
+   'इस browser में Voice Input supported नहीं है। Chrome इस्तेमाल करें।',
+   true
+  );
+  return;
+ }
+
+ if(listening){
+  recognition.stop();
+  return;
+ }
+
+ stopSpeaking();
+
+ recognition=new SpeechRecognition();
+
+ recognition.lang=$('voiceLanguage').value;
+ recognition.continuous=false;
+ recognition.interimResults=true;
+
+ let finalText='';
+
+ recognition.onstart=()=>{
+  listening=true;
+  $('micButton').classList.add('listening');
+  $('micButton').textContent='■';
+  voiceStatus('सुन रहा हूँ... बोलिए');
+ };
+
+ recognition.onresult=e=>{
+
+  let interim='';
+
+  for(let i=e.resultIndex;i<e.results.length;i++){
+
+   const transcript=e.results[i][0].transcript;
+
+   if(e.results[i].isFinal){
+    finalText+=transcript;
+   }else{
+    interim+=transcript;
+   }
+  }
+
+  $('prompt').value=(finalText+' '+interim).trim();
+ };
+
+ recognition.onerror=e=>{
+
+  let message='Voice input में समस्या हुई।';
+
+  if(e.error==='not-allowed'){
+   message='Microphone permission दें।';
+  }
+
+  if(e.error==='no-speech'){
+   message='आवाज़ नहीं मिली। दोबारा कोशिश करें।';
+  }
+
+  voiceStatus(message,true);
+ };
+
+ recognition.onend=()=>{
+
+  listening=false;
+
+  $('micButton').classList.remove('listening');
+  $('micButton').textContent='🎙';
+
+  if(finalText.trim()){
+
+   $('prompt').value=finalText.trim();
+   voiceStatus('सवाल भेजा जा रहा है...');
+
+   $('chatForm').requestSubmit();
+
+  }else if(!$('voiceStatus').classList.contains('error')){
+
+   voiceStatus('');
+  }
+ };
+
+ try{
+  recognition.start();
+ }catch(e){
+  voiceStatus('Microphone शुरू नहीं हुआ।',true);
+ }
+}
+
+$('micButton').onclick=startListening;
+
+// VOICE LANGUAGE
+$('voiceLanguage').onchange=()=>{
+ if(listening&&recognition)recognition.stop();
+ voiceStatus('भाषा बदल दी गई।');
+};
+
+// AI FILE EDITOR
+function toBase64(bytes){
+ let s='';
+ for(let i=0;i<bytes.length;i+=8192){
+  s+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ }
+ return btoa(s);
+}
+
+let editedName='';
+
+$('edit').onclick=async()=>{
+
+ const file=$('fileInput').files[0];
+ const instruction=$('instruction').value.trim();
+
+ if(!file||!instruction){
+  $('fileStatus').textContent='File और instruction दें।';
+  return;
+ }
+
+ if(file.size>120*1024){
+  $('fileStatus').textContent='File 120 KB से बड़ी है।';
+  return;
+ }
+
+ $('edit').disabled=true;
+
+ try{
+
+  const contentBase64=toBase64(
+   new Uint8Array(await file.arrayBuffer())
+  );
+
+  const r=await fetch('/api/file-edit',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    filename:file.name,
+    contentBase64,
+    instruction
+   })
+  });
+
+  const d=await r.json();
+
+  if(!r.ok)throw Error(d.error);
+
+  $('output').value=d.editedContent;
+  editedName=d.filename;
+  $('download').disabled=false;
+  $('fileStatus').textContent='Edited file तैयार है।';
+
+ }catch(e){
+
+  $('fileStatus').textContent='Error: '+e.message;
+
+ }finally{
+
+  $('edit').disabled=false;
+ }
+};
+
+$('download').onclick=()=>{
+
+ if(!editedName)return;
+
+ const blob=new Blob(
+  [$('output').value],
+  {type:'text/plain;charset=utf-8'}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+
+ a.href=url;
+ a.download=editedName;
+ a.click();
+
+ URL.revokeObjectURL(url);
+};
+</script>
+
+</body>
+</html>
